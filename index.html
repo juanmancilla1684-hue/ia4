@@ -119,11 +119,9 @@ const PROVIDERS={
     keyHint:"100% gratis — console.groq.com",
     freeNote:"✅ Gratis",
     models:[
-      {id:"meta-llama/llama-4-scout-17b-16e-instruct",label:"Llama 4 Scout",desc:"Gratis · Rápido · Poco restrictivo",badge:"🆓 rápido"},
-      {id:"meta-llama/llama-4-maverick-17b-128e-instruct",label:"Llama 4 Maverick",desc:"Gratis · Más potente",badge:"🆓 potente"},
-      {id:"llama-3.3-70b-versatile",label:"Llama 3.3 70B",desc:"Gratis · Muy capaz",badge:"🆓 texto"},
-      {id:"llama-3.1-8b-instant",label:"Llama 3.1 8B",desc:"Gratis · Ultrarrápido",badge:"🆓 veloz"},
-      {id:"mistral-saba-24b",label:"Mistral Saba",desc:"Gratis · Multilingüe",badge:"🆓 multi"},
+      {id:"openai/gpt-oss-120b",label:"GPT-OSS 120B",desc:"Gratis · Reemplaza a Llama 4/Kimi (descontinuados)",badge:"🆓 potente"},
+      {id:"openai/gpt-oss-20b",label:"GPT-OSS 20B",desc:"Gratis · Rápido y liviano",badge:"🆓 rápido"},
+      {id:"qwen/qwen3.6-27b",label:"Qwen 3.6 27B",desc:"Gratis · Reemplaza a Qwen3-32B/Scout",badge:"🆓 multi"},
       {id:"gemma2-9b-it",label:"Gemma 2 9B",desc:"Gratis · Google",badge:"🆓 gemma"},
     ],
     compat:"openai",
@@ -135,9 +133,9 @@ const PROVIDERS={
     url:"https://api.anthropic.com/v1/messages",
     keyHint:"console.anthropic.com",
     models:[
-      {id:"claude-sonnet-4-20250514",label:"Sonnet 4",desc:"Rápido · Inteligente · Visión",badge:"⚡ top"},
+      {id:"claude-sonnet-5",label:"Sonnet 5",desc:"Rápido · Inteligente · Visión",badge:"⚡ top"},
       {id:"claude-haiku-4-5-20251001",label:"Haiku 4.5",desc:"Ultrarrápido · Ligero",badge:"🐇 ligero"},
-      {id:"claude-opus-4-20250514",label:"Opus 4",desc:"Máxima capacidad",badge:"🧠 potente"},
+      {id:"claude-opus-4-8",label:"Opus 4.8",desc:"Máxima capacidad",badge:"🧠 potente"},
     ],
     compat:"claude",
     corsOk:true,
@@ -190,12 +188,13 @@ const PROVIDERS={
     keyHint:"openrouter.ai/keys",
     freeNote:"✅ Modelos gratis disponibles",
     models:[
+      {id:"openrouter/free",label:"🔀 Auto (recomendado)",desc:"Router automático · Salta solo entre modelos gratis si uno falla o rota",badge:"🆓 auto"},
       {id:"meta-llama/llama-3.3-70b-instruct:free",label:"Llama 3.3 70B",desc:"Gratis · Muy capaz",badge:"🆓 potente"},
-      {id:"deepseek/deepseek-chat-v3-0324:free",label:"DeepSeek V3",desc:"Gratis · Muy competitivo",badge:"🆓 potente"},
-      {id:"deepseek/deepseek-r1:free",label:"DeepSeek R1",desc:"Gratis · Razonamiento profundo",badge:"🆓 razona"},
-      {id:"qwen/qwen-2.5-72b-instruct:free",label:"Qwen 2.5 72B",desc:"Gratis · Multilingüe",badge:"🆓 multi"},
-      {id:"google/gemma-3-27b-it:free",label:"Gemma 3 27B",desc:"Gratis · Google",badge:"🆓 gemma"},
-      {id:"mistralai/mistral-small-3.1-24b-instruct:free",label:"Mistral Small 3.1",desc:"Gratis · Rápido",badge:"🆓 rápido"},
+      {id:"openai/gpt-oss-120b:free",label:"GPT-OSS 120B",desc:"Gratis · Muy competitivo",badge:"🆓 potente"},
+      {id:"openai/gpt-oss-20b:free",label:"GPT-OSS 20B",desc:"Gratis · Rápido",badge:"🆓 rápido"},
+      {id:"deepseek/deepseek-r1-0528:free",label:"DeepSeek R1",desc:"Gratis · Razonamiento profundo",badge:"🆓 razona"},
+      {id:"qwen/qwen3-next-80b-a3b-instruct:free",label:"Qwen3 Next 80B",desc:"Gratis · Multilingüe",badge:"🆓 multi"},
+      {id:"z-ai/glm-4.5-air:free",label:"GLM 4.5 Air",desc:"Gratis · Rápido",badge:"🆓 rápido"},
     ],
     compat:"openai",corsOk:false,
   },
@@ -256,13 +255,13 @@ const PROVIDERS={
 
 const DEF_PROVIDER="groq";
 const DEF_MODELS={
-  groq:"meta-llama/llama-4-scout-17b-16e-instruct",
-  claude:"claude-sonnet-4-20250514",
+  groq:"openai/gpt-oss-120b",
+  claude:"claude-sonnet-5",
   openai:"gpt-4o-mini",
   grok:"grok-3-mini",
   gemini:"gemini-2.5-flash",
   mistral:"mistral-small-latest",
-  openrouter:"meta-llama/llama-3.3-70b-instruct",
+  openrouter:"openrouter/free",
   cerebras:"llama-4-scout-17b-16e-instruct",
   sambanova:"Llama-4-Maverick-17B-128E-Instruct",
   nvidia:"meta/llama-3.3-70b-instruct",
@@ -2580,14 +2579,33 @@ const HELP_TEXT=`GROQ — 100% GRATIS, sin tarjeta
 5. Pégala aquí y guarda
 
 Modelos recomendados:
-• Llama 4 Scout — rápido, libre
-• Llama 4 Maverick — más potente
+• GPT-OSS 120B — muy capaz
+• GPT-OSS 20B — rápido y liviano
+(Llama 4 Scout/Maverick y Llama 3.x fueron descontinuados por Groq en 2026)
 
 GEMINI — GRATIS con límites
 ━━━━━━━━━━━━━━━━━━
 1. aistudio.google.com
 2. Get API key → Create API key
 3. Copia (empieza con AIza)
+
+OPENROUTER — modelos gratis ":free"
+━━━━━━━━━━━━━━━━━━
+1. Abre openrouter.ai/keys
+2. Crea cuenta (Google, GitHub o email; no pide tarjeta)
+3. Create Key → ponle un nombre → Create
+4. Copia la key (empieza con sk-or-v1-)
+5. Pégala en ⚙️ → Modelos → OpenRouter → API Key
+6. Elige "🔀 Auto (recomendado)" al crear/editar tu personaje —
+   es el router openrouter/free: prueba solo entre los modelos
+   gratis disponibles, así que si uno se cae o deja de ser
+   gratuito, la app sigue funcionando sin que tengas que cambiar
+   nada a mano.
+
+El catálogo gratis de OpenRouter cambia seguido — si igual quieres
+fijar un modelo puntual, entra a openrouter.ai/models, filtra por
+"Price: Free" y copia el ID exacto en "Model ID personalizado"
+dentro de ⚙️ → Modelos.
 
 CLAUDE — Sin key propia necesaria
 ━━━━━━━━━━━━━━━━━━
@@ -2734,7 +2752,7 @@ function renderSettings(){
   function renderInfo(){
     return el("div",{style:{background:C.s2,borderRadius:"13px",padding:"16px",fontSize:"13px",color:"#ccc",lineHeight:"1.8"}},
       el("b",{style:{color:"#a78bfa"}},"🤖 Motores recomendados"),
-      el("p",{style:{margin:"8px 0"}},"• Groq — Llama 4 Scout (rápido, gratis)\n• Claude Sonnet 4 (multimodal)\n• Gemini 2.5 Flash (gratis con límites)"),
+      el("p",{style:{margin:"8px 0"}},"• Groq — GPT-OSS 120B (rápido, gratis)\n• Claude Sonnet 5 (multimodal)\n• Gemini 2.5 Flash (gratis con límites)\n• OpenRouter — modelos :free (catálogo rotativo)"),
       el("hr",{style:{margin:"10px 0",border:"none",borderTop:`1px solid ${C.border}`}}),
       el("b",{style:{color:"#a78bfa"}},"🏷️ Sistema de etiquetas"),
       el("p",{style:{margin:"8px 0"}},"La IA lee etiquetas y elige cuándo enviar cada archivo por contexto. Usa tags como: selfie, íntima, playa, gym, etc."),
